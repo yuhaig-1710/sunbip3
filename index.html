@@ -34,8 +34,7 @@
       border: 1px solid rgba(0, 240, 255, 0.4); text-align: center; box-shadow: 0 0 20px rgba(112, 0, 255, 0.3);
     }
     .banner h2 { font-size: 18px; margin-bottom: 6px; color: #fff; text-shadow: 0 0 8px rgba(0,240,255,0.6); }
-    .banner p { font-size: 12px; color: #8a9ba8; }
-    .games-grid { padding: 10px 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; flex: 1; }
+    .games-grid { padding: 10px 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; flex: 1; align-content: start; }
     .game-card {
       background: rgba(18, 26, 43, 0.8); border: 1px solid rgba(0, 240, 255, 0.2);
       border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -46,7 +45,7 @@
     .game-title { font-weight: 800; font-size: 15px; margin-bottom: 4px; color: #fff; }
     .game-desc { font-size: 11px; color: #7f95a8; }
     .tag-hot { position: absolute; top: 10px; right: 10px; background: #ff0055; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
-    footer { padding: 15px; text-align: center; font-size: 11px; color: #52637a; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    .tag-new { position: absolute; top: 10px; right: 10px; background: #16a34a; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 100; }
     .modal-overlay.active { display: flex; }
     .modal-box { background: #090e1a; border: 2px solid #00f0ff; border-radius: 18px; padding: 24px; width: 90%; max-width: 340px; text-align: center; }
@@ -62,34 +61,35 @@
     <header>
       <div class="brand">SUN<span>BỊP</span> VIP</div>
       <div class="balance-card">
-        <span>💰 <span id="lobby-balance">100,000</span>đ</span>
+        <span>💰 <span id="lobby-balance">1,000,000</span>đ</span>
         <button class="btn-add" onclick="openDepositModal()">+</button>
       </div>
     </header>
     <div class="banner">
       <h2>🔥 SẢNH MINI-GAME 🔥</h2>
-      
     </div>
     <div class="games-grid">
       <div class="game-card" onclick="openGame('flight')">
         <span class="tag-hot">HOT</span>
         <div class="game-icon">✈️</div>
         <div class="game-title">CARRIER FLIGHT</div>
-        
       </div>
       <div class="game-card" onclick="openGame('taixiu')">
         <div class="game-icon">🎲</div>
         <div class="game-title">TÀI XỈU</div>
-        
       </div>
       <div class="game-card" onclick="openGame('nohu')">
         <span class="tag-hot">HŨ BIG</span>
         <div class="game-icon">🎰</div>
-        <div class="game-title">NỔ HŨ </div>
-        
+        <div class="game-title">NỔ HŨ</div>
+      </div>
+      <div class="game-card" onclick="openGame('3carap')">
+        <span class="tag-new">NEW</span>
+        <div class="game-icon">🃏</div>
+        <div class="game-title">3 CÁ RẬP</div>
+        <div class="game-desc">Baccarat • Long Hổ</div>
       </div>
     </div>
- 
   </div>
 
   <div class="modal-overlay" id="deposit-modal">
@@ -126,8 +126,9 @@
       if (g === 'flight') location.href = 'flight.html';
       else if (g === 'taixiu') location.href = 'taixiu.html';
       else if (g === 'nohu') location.href = 'nohu.html';
+      else if (g === '3carap') location.href = '3 ca rap.html';
     }
     updateBalanceUI();
   </script>
 </body>
-</html>
+</html>S
